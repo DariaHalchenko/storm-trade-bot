@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+
+  /* Storm Trade inspired colors */
+  --storm-accent: #29f2ff;
+  /* Cyan/Electric Blue */
+  --storm-accent-glow: rgba(41, 242, 255, 0.5);
+  --storm-secondary: #7000ff;
+  /* Deep Purple */
+  --storm-dark: #0a0a0b;
+  --storm-card: #121214;
+  --storm-border: #222226;
+
+  --font-inter: "Inter", sans-serif;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-storm-accent: var(--storm-accent);
+  --color-storm-secondary: var(--storm-secondary);
+  --color-storm-dark: var(--storm-dark);
+  --color-storm-card: var(--storm-card);
+  --color-storm-border: var(--storm-border);
+
+  --font-sans: var(--font-inter);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Utilities for Glow Effects */
+@utility text-glow {
+  text-shadow: 0 0 20px var(--storm-accent-glow);
+}
+
+@utility box-glow {
+  box-shadow: 0 0 30px -10px var(--storm-accent-glow);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--storm-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--storm-accent);
+}
+
+/* Animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+}
